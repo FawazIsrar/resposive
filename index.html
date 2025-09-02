@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Accessible Photo Gallery</title>
+    <style>
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        p {
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        figure {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        figure:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        figcaption {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tablet View - 772px and above */
+        @media (min-width: 772px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            figure {
+                border-radius: 50%;
+                overflow: hidden;
+            }
+
+            .grid figure:last-child {
+                grid-column: 1 / span 2;
+                border-radius: 8px;
+            }
+
+            figure img {
+                height: 250px;
+                object-fit: cover;
+                width: 100%;
+            }
+        }
+
+        /* Large Screen View - 992px and above */
+        @media (min-width: 992px) {
+            .grid figure:nth-child(3n) {
+                grid-column: 1 / span 2;
+            }
+
+            figure {
+                border-radius: 8px;
+            }
+        }
+
+        /* Prefers Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            figure {
+                transition: none;
+            }
+
+            figure:hover {
+                transform: none;
+            }
+        }
+
+        /* Dark Color Scheme */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #1a1a1a;
+                color: #f0f0f0;
+            }
+
+            header, footer, figure {
+                background-color: #2d2d2d;
+                border-color: #000;
+            }
+
+            figcaption {
+                color: #ffcc00;
+            }
+
+            h1 {
+                color: #ffcc00;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="top">
+        <h1>Nature's Wonders Photo Gallery</h1>
+        <p>Explore the beauty of our natural world through this collection of stunning landscape photographs. Each image captures a unique moment in nature, from majestic mountains to serene beaches.</p>
+        <p>This gallery is designed to be fully accessible and responsive, adapting to your screen size and preferences for motion and color scheme.</p>
+    </header>
+
+    <main>
+        <div class="grid">
+            <figure>
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Serene mountain landscape with pine trees and a calm lake reflecting the peaks">
+                <figcaption>Mountain Reflection</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Aerial view of a lush green forest with winding rivers">
+                <figcaption>Aerial Forest View</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Sunset over a misty forest with golden light filtering through the trees">
+                <figcaption>Sunset Through Trees</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Majestic waterfall cascading down moss-covered rocks in a dense forest">
+                <figcaption>Forest Waterfall</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1504870712357-65ea720d6078?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Tropical beach with crystal clear turquoise water and white sandy shore">
+                <figcaption>Tropical Beach</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Colorful field of wildflowers with mountains in the background under a blue sky">
+                <figcaption>Wildflower Field</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1426604966848-d7adac402bff?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Sunrise over a misty valley with rolling hills and trees">
+                <figcaption>Misty Valley Sunrise</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Panoramic view of dramatic mountain peaks with clouds">
+                <figcaption>Dramatic Mountain Peaks</figcaption>
+            </figure>
+            <figure>
+                <img src="https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Northern lights dancing in a starry night sky over a frozen landscape">
+                <figcaption>Northern Lights</figcaption>
+            </figure>
+        </div>
+    </main>
+
+    <footer>
+        <p>This responsive photo gallery was created as a final project for a web accessibility course.</p>
+        <a href="#top">Jump to the Top</a>
+    </footer>
+</body>
+</html>
